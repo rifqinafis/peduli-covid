@@ -2,6 +2,7 @@ package config
 
 import (
 	"os"
+	"strings"
 
 	"github.com/spf13/viper"
 )
@@ -30,7 +31,18 @@ type Config struct {
 func GetConfig() Config {
 	viper.SetConfigName("config")
 	viper.SetConfigType("json")
-	viper.AddConfigPath(os.Getenv("APP_PATH") + "/Alterra/peduli-covid/app/config")
+	viper.AddConfigPath("./app/config")
+	viper.AddConfigPath("../app/config")
+	viper.AddConfigPath(".")
+	if appPath := os.Getenv("APP_PATH"); appPath != "" {
+		viper.AddConfigPath(appPath + "/app/config")
+	}
+
+	// Any setting can be overridden by an env var, e.g. JWT_SECRET or DATABASE_PASS,
+	// so secrets never have to live in config.json.
+	viper.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
+	viper.AutomaticEnv()
+
 	err := viper.ReadInConfig()
 	if err != nil {
 		panic(err)

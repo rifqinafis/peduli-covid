@@ -1,3 +1,17 @@
-.vscode
+# Local config — holds real credentials, never commit
 app/config/config.json
-vendor
+.env
+*.env
+
+# Editors
+.vscode
+.idea
+*.swp
+.DS_Store
+
+# Go
+vendor/
+*.exe
+*.test
+*.out
+coverage.*

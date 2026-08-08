@@ -163,6 +163,6 @@ insert into notifications(id, user_id, admin_id, code, details, deleted_at) valu
 ALTER TABLE provinces ADD UNIQUE (code);
 ALTER TABLE cities ADD COLUMN province_code VARCHAR(8) NOT NULL DEFAULT '';
 ALTER TABLE cities ADD CONSTRAINT fk_province_code FOREIGN KEY (province_code) REFERENCES provinces(code);
-alter table bed_types add column hospital_id int not null references hospitals(id) default 0;
 ALTER TABLE users ADD COLUMN hospital_id int NOT NULL DEFAULT 0;
+ALTER TABLE invoices ADD COLUMN admin_fee numeric(20,3) NOT NULL DEFAULT 0;
 ALTER TABLE users ADD CONSTRAINT fk_hospital_id FOREIGN KEY (hospital_id) REFERENCES hospitals(id);
